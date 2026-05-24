@@ -1,0 +1,167 @@
+﻿<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>技术路线 · 光伏功率智能预测平台</title>
+    <meta
+      name="description"
+      content="展示平台从多源输入、频域建模到调度建议输出的闭环技术路线。"
+    />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230b1622'/%3E%3Cpath d='M12 43h40' stroke='%23f4c46c' stroke-width='4' stroke-linecap='round'/%3E%3Cpath d='M20 37l6-18 8 9 10-14 4 23' stroke='%2378c9ff' stroke-width='4' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"
+    />
+    <link rel="stylesheet" href="./styles.css?v=20260524c" />
+    <script defer src="./data.js?v=20260524c"></script>
+    <script defer src="./app-core.js?v=20260524c"></script>
+    <script defer src="./app.js?v=20260524c"></script>
+  </head>
+  <body data-page="architecture">
+    <a class="skip-link" href="#main-content">跳到正文</a>
+
+    <div class="site-shell">
+      <aside class="site-rail" aria-label="站点导航与项目信息">
+        <section class="rail-card brand-card">
+          <span class="brand-mark">PV</span>
+          <div class="brand-copy">
+            <small>CRAIC 2026</small>
+            <h1 data-project-field="shortName"></h1>
+            <p data-project-field="subtitle"></p>
+          </div>
+        </section>
+
+        <section class="rail-card meta-card">
+          <div class="meta-row">
+            <span>作品编号</span>
+            <strong data-project-field="code"></strong>
+          </div>
+          <div class="meta-row">
+            <span>学校</span>
+            <strong data-project-field="school"></strong>
+          </div>
+          <div class="meta-row">
+            <span>指导教师</span>
+            <strong data-project-field="advisor"></strong>
+          </div>
+          <div class="meta-row">
+            <span>项目状态</span>
+            <strong data-project-field="status"></strong>
+          </div>
+        </section>
+
+        <nav class="rail-card journey-nav" aria-label="项目章节">
+          <a class="journey-link" href="./overview.html" data-stateful-link data-page-link="index">
+            <em>01</em>
+            <div>
+              <strong>背景总览</strong>
+              <span>主舞台、问题价值与平台定位</span>
+            </div>
+          </a>
+          <a class="journey-link" href="./analytics.html" data-stateful-link data-page-link="analytics">
+            <em>02</em>
+            <div>
+              <strong>实验验证</strong>
+              <span>证据链、鲁棒性与复杂度</span>
+            </div>
+          </a>
+          <a
+            class="journey-link"
+            href="./architecture.html"
+            data-stateful-link
+            data-page-link="architecture"
+          >
+            <em>03</em>
+            <div>
+              <strong>技术路线</strong>
+              <span>闭环主图、建模路径与系统结构</span>
+            </div>
+          </a>
+          <a class="journey-link" href="./dispatch.html" data-stateful-link data-page-link="dispatch">
+            <em>04</em>
+            <div>
+              <strong>总结规划</strong>
+              <span>驾驶舱摘要、应用价值与落地路径</span>
+            </div>
+          </a>
+        </nav>
+
+        <section class="rail-card rail-note">
+          <span class="eyebrow">路线目标</span>
+          <p>形成多源输入、频域建模与调度辅助输出贯通的闭环链路。</p>
+        </section>
+      </aside>
+
+      <main id="main-content" class="page-main">
+        <header class="page-hero page-hero--compact reveal">
+          <div class="hero-layout hero-layout--compact hero-layout--single">
+            <section class="hero-copy">
+              <span class="eyebrow">技术路线</span>
+              <h2>输入治理、频域建模与建议输出在同一条链路内闭环</h2>
+              <p class="lede">
+                技术路线覆盖输入治理、频域建模、解释输出与调度建议转译。
+              </p>
+
+              <div class="hero-status-inline">
+                <span class="eyebrow">当前联动状态</span>
+                <strong id="architectureSubnote"></strong>
+              </div>
+            </section>
+          </div>
+        </header>
+
+        <section class="section-block reveal">
+          <div class="section-heading section-heading--with-link">
+            <div>
+              <span class="eyebrow">平台闭环图</span>
+              <h3>平台闭环覆盖数据进入、模型作用与建议输出全流程</h3>
+              <p>闭环主图集中展示多源接入、数据治理、频域建模、解释输出与调度建议。</p>
+            </div>
+            <a class="detail-launch" href="./system-detail.html" data-stateful-link>查看系统闭环详情</a>
+          </div>
+          <div id="systemLoopSummary"></div>
+        </section>
+
+        <section class="bento-grid reveal">
+          <article class="section-block">
+            <div class="section-heading">
+              <span class="eyebrow">方法路径</span>
+              <h3>从输入治理到频域增强建模，再到结果转译</h3>
+              <p>流程链路覆盖输入治理、频域增强建模与结果转译三个关键阶段。</p>
+            </div>
+            <div id="flowSteps" class="timeline-list"></div>
+          </article>
+
+          <article class="section-block">
+            <div class="section-heading">
+              <span class="eyebrow">核心创新</span>
+              <h3>四项创新共同支撑“精度 + 鲁棒性 + 可解释性 + 可部署性”</h3>
+              <p>四项创新共同支撑精度、鲁棒性、可解释性与可部署性提升。</p>
+            </div>
+            <div id="innovationCards" class="insight-grid"></div>
+          </article>
+        </section>
+
+        <section class="bento-grid reveal">
+          <article class="section-block">
+            <div class="section-heading">
+              <span class="eyebrow">系统分层</span>
+              <h3>数据层、引擎层与决策层分别承担不同职责</h3>
+              <p>这部分用来支撑主闭环图，让结构阅读更顺。</p>
+            </div>
+            <div id="layerCards" class="layer-grid"></div>
+          </article>
+
+          <article class="section-block">
+            <div class="section-heading">
+              <span class="eyebrow">设计原则</span>
+              <h3>真实性、联动性与业务转译共同约束平台设计</h3>
+              <p>保证研究证据、系统表达和应用输出属于同一条设计语言。</p>
+            </div>
+            <div id="principleCards" class="insight-grid"></div>
+          </article>
+        </section>
+      </main>
+    </div>
+  </body>
+</html>

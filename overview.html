@@ -1,0 +1,227 @@
+﻿<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>背景总览 · 光伏功率智能预测平台</title>
+    <meta
+      name="description"
+      content="首页展示频谱-功率联动主舞台、问题重要性、方法差异性与平台完成度。"
+    />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230b1622'/%3E%3Cpath d='M12 43h40' stroke='%23f4c46c' stroke-width='4' stroke-linecap='round'/%3E%3Cpath d='M20 37l6-18 8 9 10-14 4 23' stroke='%2378c9ff' stroke-width='4' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"
+    />
+    <link rel="stylesheet" href="./styles.css?v=20260524c" />
+    <script defer src="./data.js?v=20260524c"></script>
+    <script defer src="./app-core.js?v=20260524c"></script>
+    <script defer src="./app.js?v=20260524c"></script>
+  </head>
+  <body data-page="index">
+    <a class="skip-link" href="#main-content">跳到正文</a>
+
+    <div class="site-shell">
+      <aside class="site-rail" aria-label="站点导航与项目信息">
+        <section class="rail-card brand-card">
+          <span class="brand-mark">PV</span>
+          <div class="brand-copy">
+            <small>CRAIC 2026</small>
+            <h1 data-project-field="shortName"></h1>
+            <p data-project-field="subtitle"></p>
+          </div>
+        </section>
+
+        <section class="rail-card meta-card">
+          <div class="meta-row">
+            <span>作品编号</span>
+            <strong data-project-field="code"></strong>
+          </div>
+          <div class="meta-row">
+            <span>学校</span>
+            <strong data-project-field="school"></strong>
+          </div>
+          <div class="meta-row">
+            <span>指导教师</span>
+            <strong data-project-field="advisor"></strong>
+          </div>
+          <div class="meta-row">
+            <span>项目状态</span>
+            <strong data-project-field="status"></strong>
+          </div>
+        </section>
+
+        <nav class="rail-card journey-nav" aria-label="项目章节">
+          <a class="journey-link" href="./overview.html" data-stateful-link data-page-link="index">
+            <em>01</em>
+            <div>
+              <strong>背景总览</strong>
+              <span>主舞台、问题价值与平台定位</span>
+            </div>
+          </a>
+          <a class="journey-link" href="./analytics.html" data-stateful-link data-page-link="analytics">
+            <em>02</em>
+            <div>
+              <strong>实验验证</strong>
+              <span>证据链、鲁棒性与复杂度</span>
+            </div>
+          </a>
+          <a
+            class="journey-link"
+            href="./architecture.html"
+            data-stateful-link
+            data-page-link="architecture"
+          >
+            <em>03</em>
+            <div>
+              <strong>技术路线</strong>
+              <span>闭环主图、建模路径与系统结构</span>
+            </div>
+          </a>
+          <a class="journey-link" href="./dispatch.html" data-stateful-link data-page-link="dispatch">
+            <em>04</em>
+            <div>
+              <strong>总结规划</strong>
+              <span>驾驶舱摘要、应用价值与落地路径</span>
+            </div>
+          </a>
+        </nav>
+
+        <section class="rail-card rail-note">
+          <span class="eyebrow">项目概况</span>
+          <p data-project-field="promise"></p>
+        </section>
+      </aside>
+
+      <main id="main-content" class="page-main">
+        <header class="page-hero reveal">
+          <div class="hero-layout">
+            <section class="hero-copy">
+              <span class="eyebrow">背景总览</span>
+              <h2 data-project-field="title"></h2>
+              <p class="lede">
+                平台以频谱-功率联动主舞台为核心，集中呈现预测结果、风险判断与调度辅助输出。
+              </p>
+
+              <div class="tag-row">
+                <span class="tag">频谱-功率联动</span>
+                <span class="tag">多窗口预测</span>
+                <span class="tag">调度辅助输出</span>
+              </div>
+
+              <article class="brief-card brief-card--primary">
+                <span class="eyebrow">平台定位</span>
+                <h3>面向新型电力系统的频域增强预测与调度辅助平台</h3>
+                <ul class="narrative-list">
+                  <li>同一组预测结果同时服务 15 / 60 / 180 分钟不同决策尺度。</li>
+                  <li>频域增强和跨变量谱相干建模让复杂天气下的趋势保持、峰值定位与风险预警更可信。</li>
+                  <li>预测结果继续转译为风险等级、储能建议和滚动修正动作，形成可执行的调度辅助输出。</li>
+                </ul>
+              </article>
+            </section>
+
+            <section class="stage-board">
+              <div class="stage-head stage-head--split">
+                <div>
+                  <span class="eyebrow eyebrow--soft" id="heroScenarioLabel"></span>
+                  <h3 id="heroScenarioTitle"></h3>
+                </div>
+                <a class="detail-launch" href="./stage-detail.html" data-stateful-link>查看主舞台详情</a>
+              </div>
+
+              <p id="heroScenarioSummary" class="stage-summary"></p>
+
+              <div class="control-shell control-shell--attached">
+                <div class="control-cluster">
+                  <span class="control-title">天气场景</span>
+                  <div class="segmented-group" data-scenario-controls></div>
+                </div>
+                <div class="control-cluster">
+                  <span class="control-title">预测窗口</span>
+                  <div class="segmented-group segmented-group--tight" data-horizon-controls></div>
+                </div>
+              </div>
+
+              <div class="stage-grid">
+                <article class="chart-panel">
+                  <div class="panel-head">
+                    <div>
+                      <span class="eyebrow eyebrow--soft">频谱-功率联动主舞台</span>
+                      <h4 id="homeSubnote"></h4>
+                    </div>
+                    <span class="panel-pill" id="heroHorizonText"></span>
+                  </div>
+                  <div id="heroForecastChart"></div>
+                </article>
+
+                <aside class="signal-stack">
+                  <article class="signal-card">
+                    <span>下一步功率</span>
+                    <strong id="heroNextPower"></strong>
+                    <p id="heroDelta"></p>
+                  </article>
+                  <article class="signal-card">
+                    <span>峰值时刻</span>
+                    <strong id="heroPeakTime"></strong>
+                    <p id="heroPeakNote"></p>
+                  </article>
+                  <article class="signal-card">
+                    <span>平均置信度</span>
+                    <strong id="heroConfidence"></strong>
+                    <p>用于判断滚动修正幅度和调度策略保守程度。</p>
+                  </article>
+                  <article class="signal-card signal-card--accent">
+                    <span>风险等级</span>
+                    <strong id="heroRiskValue"></strong>
+                    <p id="heroRiskText"></p>
+                  </article>
+                  <article class="signal-card">
+                    <span>储能建议</span>
+                    <strong id="heroStorageText"></strong>
+                    <p id="heroDispatchText"></p>
+                  </article>
+                </aside>
+              </div>
+
+              <div class="stage-footer">
+                <div class="panel-head panel-head--tight">
+                  <div>
+                    <span class="eyebrow eyebrow--soft">关键频带响应</span>
+                    <h4>关键频率结构与天气扰动响应在同一舞台内同步可视化</h4>
+                  </div>
+                </div>
+                <div id="heroBandGrid" class="band-grid"></div>
+              </div>
+            </section>
+          </div>
+        </header>
+
+        <section class="section-block reveal">
+          <div class="section-heading">
+            <span class="eyebrow">核心判断</span>
+            <h3>问题重要性、方法差异性与平台完成度构成首页的三条主线</h3>
+            <p>首页围绕高比例新能源并网压力、频域增强建模路径与平台完成度展开整体展示。</p>
+          </div>
+          <div id="challengeChain" class="insight-grid"></div>
+        </section>
+
+        <section class="section-block reveal">
+          <div class="section-heading">
+            <span class="eyebrow">平台能力</span>
+            <h3>算法路径、系统表达和业务承接能力在同一平台上成立</h3>
+            <p>平台能力覆盖频域增强预测、系统联动表达与调度辅助输出三个层面。</p>
+          </div>
+          <div id="proofPillars" class="insight-grid insight-grid--three"></div>
+        </section>
+
+        <section class="section-block reveal">
+          <div class="section-heading">
+            <span class="eyebrow">章节导览</span>
+            <h3>四个章节按证据链和业务链逐层展开</h3>
+            <p>实验页负责可信度，技术页负责可理解性，总结页负责应用价值与落地路径。</p>
+          </div>
+          <div id="journeyCards" class="journey-grid"></div>
+        </section>
+      </main>
+    </div>
+  </body>
+</html>

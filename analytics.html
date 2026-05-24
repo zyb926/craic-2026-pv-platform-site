@@ -1,0 +1,297 @@
+﻿<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>实验验证 · 光伏功率智能预测平台</title>
+    <meta
+      name="description"
+      content="展示频域增强预测模型的实验验证证据链，包括多数据集、多时长、季节鲁棒性、谱相干解释、消融与复杂度。"
+    />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230b1622'/%3E%3Cpath d='M12 43h40' stroke='%23f4c46c' stroke-width='4' stroke-linecap='round'/%3E%3Cpath d='M20 37l6-18 8 9 10-14 4 23' stroke='%2378c9ff' stroke-width='4' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"
+    />
+    <link rel="stylesheet" href="./styles.css?v=20260524c" />
+    <script defer src="./data.js?v=20260524c"></script>
+    <script defer src="./app-core.js?v=20260524c"></script>
+    <script defer src="./app.js?v=20260524c"></script>
+  </head>
+  <body data-page="analytics">
+    <a class="skip-link" href="#main-content">跳到正文</a>
+
+    <div class="site-shell">
+      <aside class="site-rail" aria-label="站点导航与项目信息">
+        <section class="rail-card brand-card">
+          <span class="brand-mark">PV</span>
+          <div class="brand-copy">
+            <small>CRAIC 2026</small>
+            <h1 data-project-field="shortName"></h1>
+            <p data-project-field="subtitle"></p>
+          </div>
+        </section>
+
+        <section class="rail-card meta-card">
+          <div class="meta-row">
+            <span>作品编号</span>
+            <strong data-project-field="code"></strong>
+          </div>
+          <div class="meta-row">
+            <span>学校</span>
+            <strong data-project-field="school"></strong>
+          </div>
+          <div class="meta-row">
+            <span>指导教师</span>
+            <strong data-project-field="advisor"></strong>
+          </div>
+          <div class="meta-row">
+            <span>项目状态</span>
+            <strong data-project-field="status"></strong>
+          </div>
+        </section>
+
+        <nav class="rail-card journey-nav" aria-label="项目章节">
+          <a class="journey-link" href="./overview.html" data-stateful-link data-page-link="index">
+            <em>01</em>
+            <div>
+              <strong>背景总览</strong>
+              <span>主舞台、问题价值与平台定位</span>
+            </div>
+          </a>
+          <a class="journey-link" href="./analytics.html" data-stateful-link data-page-link="analytics">
+            <em>02</em>
+            <div>
+              <strong>实验验证</strong>
+              <span>证据链、鲁棒性与复杂度</span>
+            </div>
+          </a>
+          <a
+            class="journey-link"
+            href="./architecture.html"
+            data-stateful-link
+            data-page-link="architecture"
+          >
+            <em>03</em>
+            <div>
+              <strong>技术路线</strong>
+              <span>闭环主图、建模路径与系统结构</span>
+            </div>
+          </a>
+          <a class="journey-link" href="./dispatch.html" data-stateful-link data-page-link="dispatch">
+            <em>04</em>
+            <div>
+              <strong>总结规划</strong>
+              <span>驾驶舱摘要、应用价值与落地路径</span>
+            </div>
+          </a>
+        </nav>
+
+        <section class="rail-card rail-note">
+          <span class="eyebrow">实验目标</span>
+          <p>围绕建模动机、结果对比、解释证据与部署成本，建立完整实验验证链路。</p>
+        </section>
+      </aside>
+
+      <main id="main-content" class="page-main">
+        <header class="page-hero page-hero--compact reveal">
+          <div class="hero-layout hero-layout--compact hero-layout--single">
+            <section class="hero-copy">
+              <span class="eyebrow">实验验证</span>
+              <h2>证据链围绕动机、结果、解释与复杂度逐层展开</h2>
+              <p class="lede">
+                实验验证覆盖建模动机、多数据集结果、鲁棒性、解释性与复杂度评估。
+              </p>
+
+              <div class="evidence-strip">
+                <span class="evidence-pill">动机</span>
+                <span class="evidence-pill">多数据集</span>
+                <span class="evidence-pill">多时长</span>
+                <span class="evidence-pill">季节鲁棒性</span>
+                <span class="evidence-pill">谱相干解释</span>
+                <span class="evidence-pill">消融与复杂度</span>
+              </div>
+
+              <div class="hero-status-inline">
+                <span class="eyebrow">当前联动状态</span>
+                <strong id="analyticsSubnote"></strong>
+                <p id="analyticsSummary"></p>
+              </div>
+            </section>
+          </div>
+        </header>
+
+        <section class="section-block reveal section-block--sequence">
+          <div class="section-heading">
+            <span class="eyebrow">证据顺序</span>
+            <h3>实验内容按建模动机、结果、解释与复杂度顺序组织</h3>
+            <p>依次展示频域建模动机、多口径实验结果、解释证据与工程可行性。</p>
+          </div>
+          <div id="analyticsSequence" class="chapter-grid"></div>
+        </section>
+
+        <section class="dual-media-grid reveal">
+          <article class="section-block media-card">
+            <div class="section-heading section-heading--tight">
+              <span class="eyebrow">时域动机</span>
+              <h3>时域里不容易对齐的结构，在频域里会被显式拉开</h3>
+              <p>时域与频域对照说明主周期、扰动频带与相位关系的显式建模必要性。</p>
+            </div>
+            <figure class="evidence-figure">
+              <img
+                src="./assets/paper/time_domain.png"
+                alt="光伏功率与气象变量在时域中的变化关系图"
+                width="1843"
+                height="1092"
+                loading="lazy"
+              />
+              <figcaption>时域中的变量存在错位和遮蔽，难以直接对齐依赖结构。</figcaption>
+            </figure>
+          </article>
+
+          <article class="section-block media-card">
+            <div class="section-heading section-heading--tight">
+              <span class="eyebrow">频域证据</span>
+              <h3>频率结构让周期、扰动和相位关系变得可解释</h3>
+              <p>频域图把主周期、半日周期和局部扰动在频率轴上的结构差异展开。</p>
+            </div>
+            <figure class="evidence-figure">
+              <img
+                src="./assets/paper/frequency_domain.png"
+                alt="光伏功率与气象变量在频域中的频谱分布图"
+                width="1843"
+                height="1092"
+                loading="lazy"
+              />
+              <figcaption>主周期、半日周期与扰动频带被显式展开，便于后续跨变量谱相干建模。</figcaption>
+            </figure>
+          </article>
+        </section>
+
+        <section class="bento-grid reveal">
+          <article class="section-block">
+            <div class="section-heading">
+              <span class="eyebrow">实验口径</span>
+              <h3>多数据集、多工况验证模型稳定性与泛化能力</h3>
+              <p>公开数据集与工业场景共同构成验证口径，分别承担基准、泛化和复杂工况验证角色。</p>
+            </div>
+            <div id="datasetCards" class="dataset-grid"></div>
+          </article>
+
+          <article class="section-block">
+            <div class="section-heading">
+              <span class="eyebrow">多时长对比</span>
+              <h3>预测窗口越长，频域增强的优势越明显</h3>
+              <p>当前窗口下的模型 MSE 对比和真实趋势图共同作为结果锚点。</p>
+            </div>
+            <div id="comparisonBars" class="comparison-stack"></div>
+            <div class="inline-figure-shell">
+              <div class="panel-head panel-head--compact panel-head--light">
+                <div>
+                  <span class="eyebrow">真实趋势锚点</span>
+                  <h4>保留研究报告中的多时长误差趋势图</h4>
+                </div>
+              </div>
+              <div id="mseTrendFigure"></div>
+            </div>
+          </article>
+        </section>
+
+        <section class="section-block reveal">
+          <div class="section-heading">
+            <span class="eyebrow">窗口理解</span>
+            <h3>不同预测窗口分别对应不同验证重点</h3>
+            <p>三种预测窗口分别对应短时滚动修正、中短时协同控制和中期风险预警评估重点。</p>
+          </div>
+          <div id="horizonUseCases" class="bridge-grid bridge-grid--stacked"></div>
+        </section>
+
+        <section class="bento-grid reveal">
+          <article class="section-block">
+            <div class="section-heading">
+              <span class="eyebrow">季节鲁棒性</span>
+              <h3>四季、三种窗口，都要经得起比较</h3>
+              <p>R² 热力矩阵展示模型在不同季节和不同窗口长度下的一致性表现。</p>
+            </div>
+            <div id="seasonalHeatmap"></div>
+          </article>
+
+          <article class="section-block media-card">
+            <div class="section-heading">
+              <span class="eyebrow">报告图锚点</span>
+              <h3>交互矩阵之外，保留研究报告中的季节结果图</h3>
+              <p>交互矩阵用于快速理解趋势，报告原图用于固定事实口径。</p>
+            </div>
+            <figure class="evidence-figure">
+              <img
+                src="./assets/seasonal_r2_heatmap_report.png"
+                alt="研究报告中的季节鲁棒性热力图截图"
+                width="1300"
+                height="860"
+                loading="lazy"
+              />
+              <figcaption>交互热力矩阵和报告原图共同构成季节鲁棒性证据。</figcaption>
+            </figure>
+          </article>
+        </section>
+
+        <section class="bento-grid reveal">
+          <article class="section-block">
+            <div class="section-heading">
+              <span class="eyebrow">谱相干解释</span>
+              <h3>跨变量频谱关系，是方法创新最该被看见的地方</h3>
+              <p>谱相干矩阵展示辐照度、温度、湿度与功率之间的频域耦合强度与结构差异。</p>
+            </div>
+            <div id="spectralMatrix"></div>
+          </article>
+
+          <article class="section-block media-card">
+            <div class="section-heading">
+              <span class="eyebrow">注意力可视化</span>
+              <h3>关键频带在模型内部获得更高关注</h3>
+              <p>注意力分配图与左侧矩阵构成完整解释证据链。</p>
+            </div>
+            <figure class="evidence-figure">
+              <img
+                src="./assets/paper/spectral_attention.png"
+                alt="频率注意力分配可视化图"
+                width="2442"
+                height="1128"
+                loading="lazy"
+              />
+              <figcaption>主周期与关键扰动频带的注意力更高，说明模型确实在学习有效频率结构。</figcaption>
+            </figure>
+          </article>
+        </section>
+
+        <section class="bento-grid reveal">
+          <article class="section-block">
+            <div class="section-heading">
+              <span class="eyebrow">消融实验</span>
+              <h3>拆掉关键模块之后，性能如何退化</h3>
+              <p>通过删除频谱相关模块，识别性能增益的真实来源。</p>
+            </div>
+            <div id="ablationTable"></div>
+          </article>
+
+          <article class="section-block">
+            <div class="section-heading">
+              <span class="eyebrow">复杂度</span>
+              <h3>精度收益与推理代价保持平衡</h3>
+              <p>把结果提升和部署代价放在一起比较，避免只谈效果不谈落地。</p>
+            </div>
+            <div id="complexityTable"></div>
+          </article>
+        </section>
+
+        <section class="section-block reveal">
+          <div class="section-heading">
+            <span class="eyebrow">结论</span>
+            <h3>关键实验结论归纳为四类结果</h3>
+            <p>分别覆盖中期精度、复杂场景鲁棒性、结构解释能力与部署可行性。</p>
+          </div>
+          <div id="conclusionCards" class="insight-grid insight-grid--three"></div>
+        </section>
+      </main>
+    </div>
+  </body>
+</html>

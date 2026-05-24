@@ -1,0 +1,174 @@
+﻿<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>总结规划 · 光伏功率智能预测平台</title>
+    <meta
+      name="description"
+      content="展示调度驾驶舱摘要、应用价值、落地路径与后续规划。"
+    />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230b1622'/%3E%3Cpath d='M12 43h40' stroke='%23f4c46c' stroke-width='4' stroke-linecap='round'/%3E%3Cpath d='M20 37l6-18 8 9 10-14 4 23' stroke='%2378c9ff' stroke-width='4' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"
+    />
+    <link rel="stylesheet" href="./styles.css?v=20260524c" />
+    <script defer src="./data.js?v=20260524c"></script>
+    <script defer src="./app-core.js?v=20260524c"></script>
+    <script defer src="./app.js?v=20260524c"></script>
+  </head>
+  <body data-page="dispatch">
+    <a class="skip-link" href="#main-content">跳到正文</a>
+
+    <div class="site-shell">
+      <aside class="site-rail" aria-label="站点导航与项目信息">
+        <section class="rail-card brand-card">
+          <span class="brand-mark">PV</span>
+          <div class="brand-copy">
+            <small>CRAIC 2026</small>
+            <h1 data-project-field="shortName"></h1>
+            <p data-project-field="subtitle"></p>
+          </div>
+        </section>
+
+        <section class="rail-card meta-card">
+          <div class="meta-row">
+            <span>作品编号</span>
+            <strong data-project-field="code"></strong>
+          </div>
+          <div class="meta-row">
+            <span>学校</span>
+            <strong data-project-field="school"></strong>
+          </div>
+          <div class="meta-row">
+            <span>指导教师</span>
+            <strong data-project-field="advisor"></strong>
+          </div>
+          <div class="meta-row">
+            <span>项目状态</span>
+            <strong data-project-field="status"></strong>
+          </div>
+        </section>
+
+        <nav class="rail-card journey-nav" aria-label="项目章节">
+          <a class="journey-link" href="./overview.html" data-stateful-link data-page-link="index">
+            <em>01</em>
+            <div>
+              <strong>背景总览</strong>
+              <span>主舞台、问题价值与平台定位</span>
+            </div>
+          </a>
+          <a class="journey-link" href="./analytics.html" data-stateful-link data-page-link="analytics">
+            <em>02</em>
+            <div>
+              <strong>实验验证</strong>
+              <span>证据链、鲁棒性与复杂度</span>
+            </div>
+          </a>
+          <a
+            class="journey-link"
+            href="./architecture.html"
+            data-stateful-link
+            data-page-link="architecture"
+          >
+            <em>03</em>
+            <div>
+              <strong>技术路线</strong>
+              <span>闭环主图、建模路径与系统结构</span>
+            </div>
+          </a>
+          <a class="journey-link" href="./dispatch.html" data-stateful-link data-page-link="dispatch">
+            <em>04</em>
+            <div>
+              <strong>总结规划</strong>
+              <span>驾驶舱摘要、应用价值与落地路径</span>
+            </div>
+          </a>
+        </nav>
+
+        <section class="rail-card rail-note">
+          <span class="eyebrow">应用目标</span>
+          <p>把预测结果翻译成风险等级、储能动作、备用安排和业务剧本，证明平台具备落地表达能力。</p>
+        </section>
+      </aside>
+
+      <main id="main-content" class="page-main">
+        <header class="page-hero page-hero--compact reveal">
+          <div class="hero-layout hero-layout--compact hero-layout--single">
+            <section class="hero-copy">
+              <span class="eyebrow">总结规划</span>
+              <h2>调度驾驶舱、应用价值与落地路线构成整体收束</h2>
+              <p class="lede">
+                平台输出围绕风险等级、储能动作、备用安排与应用剧本形成调度辅助表达。
+              </p>
+
+              <div class="hero-status-inline hero-status-inline--wide">
+                <span class="eyebrow">当前联动状态</span>
+                <strong id="dispatchSubnote"></strong>
+                <p>当前状态同步映射风险判断、储能动作与策略预留。</p>
+              </div>
+            </section>
+          </div>
+        </header>
+
+        <section class="section-block reveal">
+          <div class="section-heading section-heading--with-link">
+            <div>
+              <span class="eyebrow">驾驶舱摘要</span>
+              <h3>预测结果已经能被翻译成风险、储能和调度动作语言</h3>
+              <p>驾驶舱摘要覆盖风险等级、储能动作、峰值时刻与置信度。</p>
+            </div>
+            <a class="detail-launch" href="./dispatch-detail.html" data-stateful-link>查看调度驾驶舱详情</a>
+          </div>
+          <div id="dispatchSnapshot" class="summary-cockpit"></div>
+        </section>
+
+        <section class="section-block reveal">
+          <div class="section-heading">
+            <span class="eyebrow">决策规则</span>
+            <h3>同一组预测结果，需要能分别服务调度、储能、运维与聚合侧</h3>
+            <p>决策规则覆盖调度、储能、运维与聚合侧动作输出。</p>
+          </div>
+          <div id="dispatchPlaybook" class="playbook-grid"></div>
+        </section>
+
+        <section class="section-block reveal">
+          <div class="section-heading">
+            <span class="eyebrow">应用价值</span>
+            <h3>电网调度、光储协同、运维诊断与虚拟电厂构成四类落地入口</h3>
+            <p>这些场景共同说明平台输出具备从研究走向应用的承接能力。</p>
+          </div>
+          <div id="impactCards" class="impact-grid"></div>
+        </section>
+
+        <section class="bento-grid reveal">
+          <article class="section-block">
+            <div class="section-heading">
+              <span class="eyebrow">落地路线</span>
+              <h3>从离线答辩原型逐步走向在线接口接入和业务联动</h3>
+              <p>平台建设路径按原型固化、实时接入和业务联动三个阶段推进。</p>
+            </div>
+            <div id="roadmap" class="roadmap-grid"></div>
+          </article>
+
+          <article class="section-block">
+            <div class="section-heading">
+              <span class="eyebrow">后续规划</span>
+              <h3>继续补强概率预测、在线更新与更广场景协同</h3>
+              <p>为后续真正走向运行环境预留清晰扩展路线。</p>
+            </div>
+            <div id="futureCards" class="insight-grid"></div>
+          </article>
+        </section>
+
+        <section class="section-block section-block--closing reveal">
+          <div class="section-heading">
+            <span class="eyebrow">收束陈述</span>
+            <h3>平台已经具备继续走向应用场景的基础</h3>
+            <p id="closingStatement"></p>
+          </div>
+        </section>
+      </main>
+    </div>
+  </body>
+</html>

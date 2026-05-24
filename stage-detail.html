@@ -1,0 +1,109 @@
+﻿<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>主舞台详情 · 光伏功率智能预测平台</title>
+    <meta
+      name="description"
+      content="频谱-功率联动主舞台展示页，展示场景联动、能流地形图与窗口差异。"
+    />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230b1622'/%3E%3Cpath d='M12 43h40' stroke='%23f4c46c' stroke-width='4' stroke-linecap='round'/%3E%3Cpath d='M20 37l6-18 8 9 10-14 4 23' stroke='%2378c9ff' stroke-width='4' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"
+    />
+    <link rel="stylesheet" href="./styles.css?v=20260524c" />
+    <script defer src="./data.js?v=20260524c"></script>
+    <script defer src="./app-core.js?v=20260524c"></script>
+    <script defer src="./app.js?v=20260524c"></script>
+  </head>
+  <body data-page="stage-detail">
+    <a class="skip-link" href="#main-content">跳到正文</a>
+
+    <main id="main-content" class="detail-page detail-page--dark">
+      <header class="detail-topbar">
+        <a class="back-link" href="./overview.html" data-stateful-link>返回背景总览</a>
+        <div class="detail-topbar__meta">
+          <span class="eyebrow eyebrow--soft">主舞台详情</span>
+          <strong>频谱-功率联动主舞台</strong>
+        </div>
+      </header>
+
+      <section class="stage-board detail-stage reveal">
+        <div class="stage-head stage-head--split">
+          <div>
+            <span class="eyebrow eyebrow--soft" id="detailScenarioLabel"></span>
+            <h3 id="detailScenarioTitle"></h3>
+          </div>
+          <p id="detailScenarioSummary" class="stage-summary"></p>
+        </div>
+
+        <div class="control-shell control-shell--attached">
+          <div class="control-cluster">
+            <span class="control-title">天气场景</span>
+            <div class="segmented-group" data-scenario-controls></div>
+          </div>
+          <div class="control-cluster">
+            <span class="control-title">预测窗口</span>
+            <div class="segmented-group segmented-group--tight" data-horizon-controls></div>
+          </div>
+        </div>
+
+        <div class="stage-grid">
+          <article class="chart-panel">
+            <div class="panel-head">
+              <div>
+                <span class="eyebrow eyebrow--soft">功率主曲线</span>
+                <h4>场景与窗口切换对应的曲线形态变化</h4>
+              </div>
+            </div>
+            <div id="detailForecastChart"></div>
+          </article>
+
+          <aside class="signal-stack">
+            <article class="signal-card">
+              <span>下一步功率</span>
+              <strong id="detailNextPower"></strong>
+              <p id="detailDelta"></p>
+            </article>
+            <article class="signal-card">
+              <span>峰值时刻</span>
+              <strong id="detailPeakTime"></strong>
+              <p id="detailPeakNote"></p>
+            </article>
+            <article class="signal-card">
+              <span>平均置信度</span>
+              <strong id="detailConfidence"></strong>
+              <p>用于判断是否需要缩短滚动修正周期。</p>
+            </article>
+            <article class="signal-card signal-card--accent">
+              <span>风险等级</span>
+              <strong id="detailRiskValue"></strong>
+              <p id="detailRiskText"></p>
+            </article>
+            <article class="signal-card">
+              <span>储能建议</span>
+              <strong id="detailStorageText"></strong>
+              <p id="detailDispatchText"></p>
+            </article>
+          </aside>
+        </div>
+
+        <div class="stage-footer">
+          <div class="panel-head panel-head--tight">
+            <div>
+              <span class="eyebrow eyebrow--soft">关键频带</span>
+              <h4>频带响应、风险判断与主曲线变化在一处联动观察</h4>
+            </div>
+          </div>
+          <div id="detailBandGrid" class="band-grid"></div>
+        </div>
+      </section>
+
+      <section class="detail-grid reveal">
+        <div id="detailTerrain"></div>
+        <div id="detailApplicationBridge" class="bridge-grid bridge-grid--stacked"></div>
+      </section>
+    </main>
+  </body>
+</html>
