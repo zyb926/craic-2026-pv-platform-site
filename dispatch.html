@@ -6,16 +6,16 @@
     <title>总结规划 · 光伏功率智能预测平台</title>
     <meta
       name="description"
-      content="展示调度驾驶舱摘要、应用价值、落地路径与后续规划。"
+      content="展示联动驾驶舱摘要、应用价值、落地路线与后续规划。"
     />
     <link
       rel="icon"
       href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230b1622'/%3E%3Cpath d='M12 43h40' stroke='%23f4c46c' stroke-width='4' stroke-linecap='round'/%3E%3Cpath d='M20 37l6-18 8 9 10-14 4 23' stroke='%2378c9ff' stroke-width='4' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"
     />
-    <link rel="stylesheet" href="./styles.css?v=20260524c" />
-    <script defer src="./data.js?v=20260524c"></script>
-    <script defer src="./app-core.js?v=20260524c"></script>
-    <script defer src="./app.js?v=20260524c"></script>
+    <link rel="stylesheet" href="./styles.css?v=20260527b" />
+    <script defer src="./data.js?v=20260527b"></script>
+    <script defer src="./app-core.js?v=20260527b"></script>
+    <script defer src="./app.js?v=20260527b"></script>
   </head>
   <body data-page="dispatch">
     <a class="skip-link" href="#main-content">跳到正文</a>
@@ -55,14 +55,14 @@
             <em>01</em>
             <div>
               <strong>背景总览</strong>
-              <span>主舞台、问题价值与平台定位</span>
+              <span>问题背景、研究不足与项目切口</span>
             </div>
           </a>
           <a class="journey-link" href="./analytics.html" data-stateful-link data-page-link="analytics">
             <em>02</em>
             <div>
               <strong>实验验证</strong>
-              <span>证据链、鲁棒性与复杂度</span>
+              <span>实验设置、结果对比与解释证据</span>
             </div>
           </a>
           <a
@@ -74,21 +74,21 @@
             <em>03</em>
             <div>
               <strong>技术路线</strong>
-              <span>闭环主图、建模路径与系统结构</span>
+              <span>系统装置图、主路径与输出落点</span>
             </div>
           </a>
           <a class="journey-link" href="./dispatch.html" data-stateful-link data-page-link="dispatch">
             <em>04</em>
             <div>
               <strong>总结规划</strong>
-              <span>驾驶舱摘要、应用价值与落地路径</span>
+              <span>驾驶舱摘要、应用价值与落地规划</span>
             </div>
           </a>
         </nav>
 
         <section class="rail-card rail-note">
           <span class="eyebrow">应用目标</span>
-          <p>把预测结果翻译成风险等级、储能动作、备用安排和业务剧本，证明平台具备落地表达能力。</p>
+          <p>聚焦风险预警、储能协同、调度辅助、落地路径与后续扩展方向。</p>
         </section>
       </aside>
 
@@ -97,16 +97,10 @@
           <div class="hero-layout hero-layout--compact hero-layout--single">
             <section class="hero-copy">
               <span class="eyebrow">总结规划</span>
-              <h2>调度驾驶舱、应用价值与落地路线构成整体收束</h2>
+              <h2>预测结果已可进一步转译为风险预警、储能动作与调度协同策略</h2>
               <p class="lede">
-                平台输出围绕风险等级、储能动作、备用安排与应用剧本形成调度辅助表达。
+                平台在多时长预测基础上输出风险等级、峰值变化、储能参与建议与滚动修正策略，为调度端、站端和聚合侧提供可执行参考。
               </p>
-
-              <div class="hero-status-inline hero-status-inline--wide">
-                <span class="eyebrow">当前联动状态</span>
-                <strong id="dispatchSubnote"></strong>
-                <p>当前状态同步映射风险判断、储能动作与策略预留。</p>
-              </div>
             </section>
           </div>
         </header>
@@ -116,9 +110,9 @@
             <div>
               <span class="eyebrow">驾驶舱摘要</span>
               <h3>预测结果已经能被翻译成风险、储能和调度动作语言</h3>
-              <p>驾驶舱摘要覆盖风险等级、储能动作、峰值时刻与置信度。</p>
+              <p>驾驶舱摘要集中给出风险等级、峰值时刻、储能动作与结果置信度，作为业务联动的直接输入。</p>
             </div>
-            <a class="detail-launch" href="./dispatch-detail.html" data-stateful-link>查看调度驾驶舱详情</a>
+            <a class="detail-launch" href="./stage-detail.html" data-stateful-link>查看联动驾驶舱</a>
           </div>
           <div id="dispatchSnapshot" class="summary-cockpit"></div>
         </section>
@@ -127,7 +121,7 @@
           <div class="section-heading">
             <span class="eyebrow">决策规则</span>
             <h3>同一组预测结果，需要能分别服务调度、储能、运维与聚合侧</h3>
-            <p>决策规则覆盖调度、储能、运维与聚合侧动作输出。</p>
+            <p>不同业务主体关注的并非同一指标，平台需要把预测趋势、风险等级和频带异常转译成各自可执行的动作语言。</p>
           </div>
           <div id="dispatchPlaybook" class="playbook-grid"></div>
         </section>
@@ -136,37 +130,29 @@
           <div class="section-heading">
             <span class="eyebrow">应用价值</span>
             <h3>电网调度、光储协同、运维诊断与虚拟电厂构成四类落地入口</h3>
-            <p>这些场景共同说明平台输出具备从研究走向应用的承接能力。</p>
+            <p>四类场景分别对应日内调度、站端储能、运行诊断和聚合运营等典型需求，能够充分体现平台的工程承接能力和实际应用价值。</p>
           </div>
-          <div id="impactCards" class="impact-grid"></div>
+          <div id="impactCards" class="bridge-grid"></div>
         </section>
 
         <section class="bento-grid reveal">
           <article class="section-block">
             <div class="section-heading">
-              <span class="eyebrow">落地路线</span>
-              <h3>从离线答辩原型逐步走向在线接口接入和业务联动</h3>
-              <p>平台建设路径按原型固化、实时接入和业务联动三个阶段推进。</p>
-            </div>
-            <div id="roadmap" class="roadmap-grid"></div>
+            <span class="eyebrow">落地路线</span>
+              <h3>从离线平台原型逐步走向在线接口接入和业务联动</h3>
+            <p>平台后续将沿着原型固化、在线接入和业务联动三条路径继续推进，从展示级作品逐步走向可运行的辅助决策系统。</p>
+          </div>
+          <div id="roadmap" class="roadmap-grid"></div>
           </article>
 
           <article class="section-block">
             <div class="section-heading">
-              <span class="eyebrow">后续规划</span>
-              <h3>继续补强概率预测、在线更新与更广场景协同</h3>
-              <p>为后续真正走向运行环境预留清晰扩展路线。</p>
-            </div>
-            <div id="futureCards" class="insight-grid"></div>
-          </article>
-        </section>
-
-        <section class="section-block section-block--closing reveal">
-          <div class="section-heading">
-            <span class="eyebrow">收束陈述</span>
-            <h3>平台已经具备继续走向应用场景的基础</h3>
-            <p id="closingStatement"></p>
+            <span class="eyebrow">后续规划</span>
+            <h3>继续补强概率预测、在线更新与更广场景协同</h3>
+            <p>后续工作将围绕不确定性量化、在线更新、接口补齐和多场景协同进一步扩展平台能力边界。</p>
           </div>
+            <div id="futureCards" class="bridge-grid bridge-grid--stacked"></div>
+          </article>
         </section>
       </main>
     </div>

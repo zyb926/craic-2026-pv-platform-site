@@ -3,29 +3,29 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>主舞台详情 · 光伏功率智能预测平台</title>
+    <title>联动驾驶舱详情 · 光伏功率智能预测平台</title>
     <meta
       name="description"
-      content="频谱-功率联动主舞台展示页，展示场景联动、能流地形图与窗口差异。"
+      content="联动驾驶舱详情页，展示主曲线、能流地形图、风险动作联动与应用剧本。"
     />
     <link
       rel="icon"
       href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230b1622'/%3E%3Cpath d='M12 43h40' stroke='%23f4c46c' stroke-width='4' stroke-linecap='round'/%3E%3Cpath d='M20 37l6-18 8 9 10-14 4 23' stroke='%2378c9ff' stroke-width='4' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"
     />
-    <link rel="stylesheet" href="./styles.css?v=20260524c" />
-    <script defer src="./data.js?v=20260524c"></script>
-    <script defer src="./app-core.js?v=20260524c"></script>
-    <script defer src="./app.js?v=20260524c"></script>
+    <link rel="stylesheet" href="./styles.css?v=20260527b" />
+    <script defer src="./data.js?v=20260527b"></script>
+    <script defer src="./app-core.js?v=20260527b"></script>
+    <script defer src="./app.js?v=20260527b"></script>
   </head>
   <body data-page="stage-detail">
     <a class="skip-link" href="#main-content">跳到正文</a>
 
     <main id="main-content" class="detail-page detail-page--dark">
       <header class="detail-topbar">
-        <a class="back-link" href="./overview.html" data-stateful-link>返回背景总览</a>
+        <a class="back-link" href="./dispatch.html" data-stateful-link>返回总结规划</a>
         <div class="detail-topbar__meta">
-          <span class="eyebrow eyebrow--soft">主舞台详情</span>
-          <strong>频谱-功率联动主舞台</strong>
+          <span class="eyebrow eyebrow--soft">联动驾驶舱详情</span>
+          <strong>主曲线、风险动作与应用剧本统一查看</strong>
         </div>
       </header>
 
@@ -53,8 +53,8 @@
           <article class="chart-panel">
             <div class="panel-head">
               <div>
-                <span class="eyebrow eyebrow--soft">功率主曲线</span>
-                <h4>场景与窗口切换对应的曲线形态变化</h4>
+                <span class="eyebrow eyebrow--soft">联动主曲线</span>
+                <h4>场景、窗口、功率趋势与风险判断在同一页面同步观察</h4>
               </div>
             </div>
             <div id="detailForecastChart"></div>
@@ -74,7 +74,7 @@
             <article class="signal-card">
               <span>平均置信度</span>
               <strong id="detailConfidence"></strong>
-              <p>用于判断是否需要缩短滚动修正周期。</p>
+              <p>反映滚动修正节奏与策略保守程度。</p>
             </article>
             <article class="signal-card signal-card--accent">
               <span>风险等级</span>
@@ -102,7 +102,21 @@
 
       <section class="detail-grid reveal">
         <div id="detailTerrain"></div>
-        <div id="detailApplicationBridge" class="bridge-grid bridge-grid--stacked"></div>
+        <div id="detailDispatchSnapshot"></div>
+      </section>
+
+      <section class="detail-grid reveal">
+        <div id="decisionPrism"></div>
+        <div id="dispatchPlaybook" class="playbook-grid"></div>
+      </section>
+
+      <section class="section-block reveal">
+        <div class="section-heading">
+          <span class="eyebrow">应用剧本</span>
+          <h3>同一套预测与风险输出内核，可以继续服务不同业务场景</h3>
+          <p>场景覆盖调度、储能、运维和聚合运营等典型业务方向，进一步展示预测结果向应用动作延伸的能力。</p>
+        </div>
+        <div id="scenarioCases" class="scenario-case-grid"></div>
       </section>
     </main>
   </body>

@@ -12,10 +12,10 @@
       rel="icon"
       href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230b1622'/%3E%3Cpath d='M12 43h40' stroke='%23f4c46c' stroke-width='4' stroke-linecap='round'/%3E%3Cpath d='M20 37l6-18 8 9 10-14 4 23' stroke='%2378c9ff' stroke-width='4' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"
     />
-    <link rel="stylesheet" href="./styles.css?v=20260524c" />
-    <script defer src="./data.js?v=20260524c"></script>
-    <script defer src="./app-core.js?v=20260524c"></script>
-    <script defer src="./app.js?v=20260524c"></script>
+    <link rel="stylesheet" href="./styles.css?v=20260527b" />
+    <script defer src="./data.js?v=20260527b"></script>
+    <script defer src="./app-core.js?v=20260527b"></script>
+    <script defer src="./app.js?v=20260527b"></script>
   </head>
   <body data-page="analytics">
     <a class="skip-link" href="#main-content">跳到正文</a>
@@ -55,14 +55,14 @@
             <em>01</em>
             <div>
               <strong>背景总览</strong>
-              <span>主舞台、问题价值与平台定位</span>
+              <span>问题背景、研究不足与项目切口</span>
             </div>
           </a>
           <a class="journey-link" href="./analytics.html" data-stateful-link data-page-link="analytics">
             <em>02</em>
             <div>
               <strong>实验验证</strong>
-              <span>证据链、鲁棒性与复杂度</span>
+              <span>实验设置、结果对比与解释证据</span>
             </div>
           </a>
           <a
@@ -74,21 +74,21 @@
             <em>03</em>
             <div>
               <strong>技术路线</strong>
-              <span>闭环主图、建模路径与系统结构</span>
+              <span>系统装置图、主路径与输出落点</span>
             </div>
           </a>
           <a class="journey-link" href="./dispatch.html" data-stateful-link data-page-link="dispatch">
             <em>04</em>
             <div>
               <strong>总结规划</strong>
-              <span>驾驶舱摘要、应用价值与落地路径</span>
+              <span>驾驶舱摘要、应用价值与落地规划</span>
             </div>
           </a>
         </nav>
 
         <section class="rail-card rail-note">
           <span class="eyebrow">实验目标</span>
-          <p>围绕建模动机、结果对比、解释证据与部署成本，建立完整实验验证链路。</p>
+          <p>聚焦实验口径、结果对比、季节鲁棒性、谱相干解释与部署代价评估。</p>
         </section>
       </aside>
 
@@ -97,36 +97,31 @@
           <div class="hero-layout hero-layout--compact hero-layout--single">
             <section class="hero-copy">
               <span class="eyebrow">实验验证</span>
-              <h2>证据链围绕动机、结果、解释与复杂度逐层展开</h2>
+              <h2>实验验证覆盖建模动机、多数据集结果、鲁棒性与解释证据</h2>
               <p class="lede">
-                实验验证覆盖建模动机、多数据集结果、鲁棒性、解释性与复杂度评估。
+                五个真实光伏数据集、三类预测窗口与多组对比基线共同检验模型在精度、稳定性、解释性与可部署性上的综合表现。
               </p>
 
               <div class="evidence-strip">
                 <span class="evidence-pill">动机</span>
+                <span class="evidence-pill">实验设置</span>
                 <span class="evidence-pill">多数据集</span>
                 <span class="evidence-pill">多时长</span>
                 <span class="evidence-pill">季节鲁棒性</span>
                 <span class="evidence-pill">谱相干解释</span>
                 <span class="evidence-pill">消融与复杂度</span>
               </div>
-
-              <div class="hero-status-inline">
-                <span class="eyebrow">当前联动状态</span>
-                <strong id="analyticsSubnote"></strong>
-                <p id="analyticsSummary"></p>
-              </div>
             </section>
           </div>
         </header>
 
-        <section class="section-block reveal section-block--sequence">
+        <section class="section-block reveal">
           <div class="section-heading">
-            <span class="eyebrow">证据顺序</span>
-            <h3>实验内容按建模动机、结果、解释与复杂度顺序组织</h3>
-            <p>依次展示频域建模动机、多口径实验结果、解释证据与工程可行性。</p>
+            <span class="eyebrow">实验设置</span>
+            <h3>数据覆盖、窗口设置、评价指标和对比基线共同构成实验口径</h3>
+            <p>实验同时覆盖公开基准数据、工业高波动场景、跨季节评估和多时长窗口对比，确保结论不依赖单一数据口径。</p>
           </div>
-          <div id="analyticsSequence" class="chapter-grid"></div>
+          <div id="experimentSetup" class="bridge-grid"></div>
         </section>
 
         <section class="dual-media-grid reveal">
@@ -170,9 +165,9 @@
         <section class="bento-grid reveal">
           <article class="section-block">
             <div class="section-heading">
-              <span class="eyebrow">实验口径</span>
-              <h3>多数据集、多工况验证模型稳定性与泛化能力</h3>
-              <p>公开数据集与工业场景共同构成验证口径，分别承担基准、泛化和复杂工况验证角色。</p>
+              <span class="eyebrow">多数据集验证</span>
+              <h3>公开基准与工业高波动场景共同检验模型稳定性与泛化能力</h3>
+              <p>不同数据集分别承担基准验证、跨数据集泛化验证与复杂工况稳定性验证角色。</p>
             </div>
             <div id="datasetCards" class="dataset-grid"></div>
           </article>
@@ -181,28 +176,19 @@
             <div class="section-heading">
               <span class="eyebrow">多时长对比</span>
               <h3>预测窗口越长，频域增强的优势越明显</h3>
-              <p>当前窗口下的模型 MSE 对比和真实趋势图共同作为结果锚点。</p>
+              <p>窗口级 MSE 对比条和真实误差趋势图共同作为结果锚点。</p>
             </div>
             <div id="comparisonBars" class="comparison-stack"></div>
             <div class="inline-figure-shell">
               <div class="panel-head panel-head--compact panel-head--light">
                 <div>
                   <span class="eyebrow">真实趋势锚点</span>
-                  <h4>保留研究报告中的多时长误差趋势图</h4>
+                  <h4>多时长预测误差趋势</h4>
                 </div>
               </div>
               <div id="mseTrendFigure"></div>
             </div>
           </article>
-        </section>
-
-        <section class="section-block reveal">
-          <div class="section-heading">
-            <span class="eyebrow">窗口理解</span>
-            <h3>不同预测窗口分别对应不同验证重点</h3>
-            <p>三种预测窗口分别对应短时滚动修正、中短时协同控制和中期风险预警评估重点。</p>
-          </div>
-          <div id="horizonUseCases" class="bridge-grid bridge-grid--stacked"></div>
         </section>
 
         <section class="bento-grid reveal">
@@ -215,23 +201,6 @@
             <div id="seasonalHeatmap"></div>
           </article>
 
-          <article class="section-block media-card">
-            <div class="section-heading">
-              <span class="eyebrow">报告图锚点</span>
-              <h3>交互矩阵之外，保留研究报告中的季节结果图</h3>
-              <p>交互矩阵用于快速理解趋势，报告原图用于固定事实口径。</p>
-            </div>
-            <figure class="evidence-figure">
-              <img
-                src="./assets/seasonal_r2_heatmap_report.png"
-                alt="研究报告中的季节鲁棒性热力图截图"
-                width="1300"
-                height="860"
-                loading="lazy"
-              />
-              <figcaption>交互热力矩阵和报告原图共同构成季节鲁棒性证据。</figcaption>
-            </figure>
-          </article>
         </section>
 
         <section class="bento-grid reveal">

@@ -583,10 +583,127 @@ function renderRoadmap(host) {
           <span class="card-eyebrow">${escapeHtml(item.phase)}</span>
           <h3>${escapeHtml(item.title)}</h3>
           <p>${escapeHtml(item.detail)}</p>
+          ${
+            Array.isArray(item.points) && item.points.length
+              ? `
+                <dl class="bridge-points bridge-points--compact">
+                  ${item.points
+                    .map(
+                      (point) => `
+                        <div>
+                          <dt>${escapeHtml(point.label || "")}</dt>
+                          <dd>${escapeHtml(point.value || "")}</dd>
+                        </div>
+                      `
+                    )
+                    .join("")}
+                </dl>
+              `
+              : ""
+          }
         </article>
       `
     )
     .join("");
+}
+
+function renderBackgroundAtlas(host) {
+  if (!host) return;
+
+  const stats = (homeVisual.backgroundStats || []).slice(0, 4);
+  const drivers = (homeVisual.backgroundDrivers || []).slice(0, 4);
+
+  host.innerHTML = `
+    <section class="background-atlas">
+      <div class="background-atlas__panel background-atlas__panel--hero">
+        <span class="card-eyebrow">背景图谱</span>
+        <h3>高比例新能源并网场景下，光伏预测正在从“模型问题”变成“系统问题”</h3>
+        <p>装机扩张、气象耦合、政策牵引和行业趋势共同决定了这个项目必须同时兼顾精度、解释和业务承接能力。</p>
+      </div>
+      <div class="background-atlas__stats">
+        ${stats
+          .map(
+            (item) => `
+              <article class="background-atlas__stat">
+                <span>${escapeHtml(item.label)}</span>
+                <strong>${escapeHtml(item.value)}</strong>
+              </article>
+            `
+          )
+          .join("")}
+      </div>
+      <div class="background-atlas__chain">
+        ${drivers
+          .map(
+            (item, index) => `
+              <article class="background-atlas__node">
+                <em>${String(index + 1).padStart(2, "0")}</em>
+                <strong>${escapeHtml(item.tag || item.title || "")}</strong>
+                <p>${escapeHtml(item.title || item.detail || "")}</p>
+              </article>
+            `
+          )
+          .join("")}
+      </div>
+    </section>
+  `;
+}
+
+function renderArchitectureBoard(host) {
+  if (!host) return;
+
+  const board = architectureVisual.board || {};
+  const renderList = (items = []) =>
+    items
+      .map(
+        (item) => `
+          <li>
+            <span></span>
+            <p>${escapeHtml(item)}</p>
+          </li>
+        `
+      )
+      .join("");
+
+  host.innerHTML = `
+    <section class="visual-shell visual-shell--dark architecture-board">
+      <div class="visual-shell__head">
+        <div>
+          <span class="eyebrow eyebrow--soft">平台闭环主图</span>
+          <h4>三层系统装置图展示多源数据如何进入模型并转译为预测、解释与调度输出</h4>
+        </div>
+        <p>输入域完成数据接入与统一治理，引擎域完成 FFT、谱相干增强和变量轴注意力建模，输出域同步生成预测结果、频带解释、风险预警与储能建议。</p>
+      </div>
+      <div class="architecture-board__grid">
+        <article class="architecture-board__column">
+          <span class="card-eyebrow">输入域</span>
+          <h3>多源输入</h3>
+          <ul class="architecture-board__list">
+            ${renderList(board.inputs)}
+          </ul>
+        </article>
+        <article class="architecture-board__column architecture-board__column--engine">
+          <span class="card-eyebrow">引擎域</span>
+          <h3>频域增强建模</h3>
+          <ul class="architecture-board__list">
+            ${renderList(board.engine)}
+          </ul>
+        </article>
+        <article class="architecture-board__column">
+          <span class="card-eyebrow">输出域</span>
+          <h3>业务输出</h3>
+          <ul class="architecture-board__list">
+            ${renderList(board.outputs)}
+          </ul>
+        </article>
+      </div>
+      <div class="architecture-board__spine">
+        <span>数据进入</span>
+        <span>结构学习</span>
+        <span>结果转译</span>
+      </div>
+    </section>
+  `;
 }
 
 function renderFigureCard(host, figure, options = {}) {
@@ -1119,19 +1236,10 @@ function renderHomePage() {
 }
 
 function renderAnalyticsPage() {
-  const snapshot = getStageSnapshot();
-
-  safeText(byId("analyticsSubnote"), `${snapshot.scenario?.label || ""} · ${snapshot.horizon?.title || ""}`);
-  safeText(
-    byId("analyticsSummary"),
-    `${snapshot.scenario?.summary || ""} 当前查看窗口为 ${horizonMeta[state.horizon]?.long || ""}。`
-  );
-
-  renderChapterSequence(byId("analyticsSequence"), analyticsVisual.chapterSequence || []);
+  renderNarrativeCards(byId("experimentSetup"), analyticsVisual.setupCards || []);
   renderDatasetCards(byId("datasetCards"));
   renderComparisonBars(byId("comparisonBars"));
   renderFigureCard(byId("mseTrendFigure"), reportFigures.mseTrend);
-  renderNarrativeCards(byId("horizonUseCases"), analyticsVisual.horizonUseCases || []);
   renderMatrix(byId("seasonalHeatmap"), research.seasonalHeatmap, "季节鲁棒性热力图");
   renderMatrix(byId("spectralMatrix"), research.spectralMatrix, "谱相干矩阵");
   renderAblationTable(byId("ablationTable"));
@@ -1275,7 +1383,7 @@ function renderDispatchSnapshot(host, snapshot, playbook) {
     { label: "风险等级", value: horizon.risk || "-", detail: horizon.warning || "" },
     { label: "储能动作", value: horizon.storage || "-", detail: horizon.dispatch || "" },
     { label: "峰值时刻", value: horizon.peakTime || "-", detail: horizon.peakNote || "" },
-    { label: "平均置信度", value: `${avgConfidence}%`, detail: "用于决定策略应更激进还是更保守。" },
+    { label: "平均置信度", value: `${avgConfidence}%`, detail: "反映策略保守度与滚动修正需求。" },
   ];
 
   host.innerHTML = `
@@ -1369,68 +1477,39 @@ function renderLayerCards(host, items) {
 }
 
 function renderHomePage() {
-  const snapshot = getStageSnapshot();
-  const { scenario, horizon, bands, avgConfidence } = snapshot;
-
-  safeText(byId("heroScenarioLabel"), scenario?.label);
-  safeText(byId("heroScenarioTitle"), horizon?.title);
-  safeText(byId("heroScenarioSummary"), scenario?.summary);
-  safeText(byId("heroHorizonText"), horizonMeta[state.horizon]?.long || "");
-  safeText(byId("heroNextPower"), horizon?.nextPower);
-  safeText(byId("heroDelta"), horizon?.nextDelta);
-  safeText(byId("heroPeakTime"), horizon?.peakTime);
-  safeText(byId("heroPeakNote"), horizon?.peakNote);
-  safeText(byId("heroRiskValue"), horizon?.risk);
-  safeText(byId("heroRiskText"), horizon?.warning);
-  safeText(byId("heroStorageText"), horizon?.storage);
-  safeText(byId("heroDispatchText"), horizon?.dispatch);
-  safeText(byId("heroConfidence"), `${avgConfidence}%`);
-  safeText(byId("homeSubnote"), `${scenario?.label || ""} 路 ${horizonMeta[state.horizon]?.long || ""}`);
-
-  renderForecastChart(byId("heroForecastChart"), horizon);
-  renderBandCards(byId("heroBandGrid"), bands);
-  renderSimpleCards(byId("challengeChain"), homeVisual.challengeChain || [], { className: "insight-card" });
-  renderSimpleCards(byId("proofPillars"), homeVisual.proofPillars || [], {
-    className: "insight-card insight-card--tall",
+  renderBackgroundAtlas(byId("backgroundAtlas"));
+  renderMetricCards(byId("backgroundStats"), homeVisual.backgroundStats || []);
+  renderNarrativeCards(byId("backgroundDrivers"), homeVisual.backgroundDrivers || []);
+  renderNarrativeCards(byId("researchGaps"), homeVisual.researchGaps || [], {
+    className: "bridge-card bridge-card--dense",
   });
-  renderJourneyCards(byId("journeyCards"));
+  renderNarrativeCards(byId("positioningCards"), homeVisual.projectPositioning || [], {
+    className: "bridge-card bridge-card--dense",
+  });
 }
 
 function renderArchitecturePage() {
-  const snapshot = getStageSnapshot();
-
-  safeText(byId("architectureSubnote"), `${snapshot.scenario?.label || ""} 路 ${horizonMeta[state.horizon]?.short || ""}`);
-  renderSystemLoopSummary(byId("systemLoopSummary"), architectureVisual.closedLoop || []);
-  renderSimpleCards(byId("principleCards"), architectureVisual.principles || [], { className: "insight-card" });
+  renderArchitectureBoard(byId("architectureBoard"));
   renderSimpleCards(byId("innovationCards"), architectureVisual.innovations || [], { className: "insight-card" });
   renderFlowSteps(byId("flowSteps"), architectureVisual.flow || []);
-  renderLayerCards(byId("layerCards"), architectureVisual.layers || []);
+  renderNarrativeCards(byId("outputCards"), architectureVisual.outputCards || [], {
+    className: "bridge-card bridge-card--dense",
+  });
 }
 
 function renderDispatchPage() {
   const snapshot = getStageSnapshot();
-  const { scenario, horizon, avgConfidence } = snapshot;
-
-  safeText(byId("dispatchSubnote"), `${scenario?.label || ""} 路 ${horizon?.title || ""}`);
-  safeText(byId("dispatchScenarioLabel"), scenario?.label);
-  safeText(byId("dispatchScenarioTitle"), horizon?.title);
-  safeText(byId("dispatchScenarioSummary"), scenario?.summary);
-  safeText(byId("dispatchNextPower"), horizon?.nextPower);
-  safeText(byId("dispatchDelta"), horizon?.nextDelta);
-  safeText(byId("dispatchPeakTime"), horizon?.peakTime);
-  safeText(byId("dispatchPeakNote"), horizon?.peakNote);
-  safeText(byId("dispatchRiskValue"), horizon?.risk);
-  safeText(byId("dispatchRiskText"), horizon?.warning);
-  safeText(byId("dispatchStorageText"), horizon?.storage);
-  safeText(byId("dispatchActionText"), horizon?.dispatch);
-  safeText(byId("dispatchConfidence"), `${avgConfidence}%`);
-  safeText(byId("closingStatement"), dispatchVisual.closing);
 
   renderDispatchSnapshot(byId("dispatchSnapshot"), snapshot, dispatchVisual.playbook || []);
   renderPlaybook(byId("dispatchPlaybook"), dispatchVisual.playbook || []);
-  renderSimpleCards(byId("impactCards"), dispatchVisual.impactCards || [], { className: "impact-card" });
+  renderNarrativeCards(byId("impactCards"), dispatchVisual.impactCards || [], {
+    className: "impact-card impact-card--detailed",
+    pointsClass: "bridge-points",
+  });
   renderRoadmap(byId("roadmap"));
-  renderSimpleCards(byId("futureCards"), dispatchVisual.future || [], { className: "insight-card" });
+  renderNarrativeCards(byId("futureCards"), dispatchVisual.future || [], {
+    className: "bridge-card bridge-card--dense",
+  });
 }
 
 function renderStageDetailPage() {
@@ -1453,8 +1532,12 @@ function renderStageDetailPage() {
   renderForecastChart(byId("detailForecastChart"), horizon);
   renderBandCards(byId("detailBandGrid"), bands);
   renderEnergyTerrain(byId("detailTerrain"), snapshot);
-  renderNarrativeCards(byId("detailApplicationBridge"), homeVisual.applicationBridge || [], {
-    className: "bridge-card bridge-card--dense",
+  renderDispatchSnapshot(byId("detailDispatchSnapshot"), snapshot, dispatchVisual.playbook || []);
+  renderDecisionPrism(byId("decisionPrism"), snapshot);
+  renderPlaybook(byId("dispatchPlaybook"), dispatchVisual.playbook || []);
+  renderNarrativeCards(byId("scenarioCases"), dispatchVisual.scenarioCases || [], {
+    className: "scenario-case",
+    pointsClass: "scenario-case__points",
   });
 }
 

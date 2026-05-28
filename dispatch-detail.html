@@ -3,116 +3,14 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>调度驾驶舱详情 · 光伏功率智能预测平台</title>
-    <meta
-      name="description"
-      content="调度驾驶舱展示页，展示风险-动作棱柱图、策略输出与场景剧本。"
-    />
-    <link
-      rel="icon"
-      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230b1622'/%3E%3Cpath d='M12 43h40' stroke='%23f4c46c' stroke-width='4' stroke-linecap='round'/%3E%3Cpath d='M20 37l6-18 8 9 10-14 4 23' stroke='%2378c9ff' stroke-width='4' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"
-    />
-    <link rel="stylesheet" href="./styles.css?v=20260524c" />
-    <script defer src="./data.js?v=20260524c"></script>
-    <script defer src="./app-core.js?v=20260524c"></script>
-    <script defer src="./app.js?v=20260524c"></script>
+    <title>调度驾驶舱详情已合并 · 光伏功率智能预测平台</title>
+    <meta http-equiv="refresh" content="0; url=./stage-detail.html" />
+    <script>
+      const target = `./stage-detail.html${window.location.search || ""}${window.location.hash || ""}`;
+      window.location.replace(target);
+    </script>
   </head>
-  <body data-page="dispatch-detail">
-    <a class="skip-link" href="#main-content">跳到正文</a>
-
-    <main id="main-content" class="detail-page detail-page--dark">
-      <header class="detail-topbar">
-        <a class="back-link" href="./dispatch.html" data-stateful-link>返回总结规划</a>
-        <div class="detail-topbar__meta">
-          <span class="eyebrow eyebrow--soft">驾驶舱详情</span>
-          <strong>风险判断、动作输出与业务剧本</strong>
-        </div>
-      </header>
-
-      <section class="stage-board detail-stage reveal">
-        <div class="stage-head">
-          <div>
-            <span class="eyebrow eyebrow--soft" id="dispatchScenarioLabel"></span>
-            <h3 id="dispatchScenarioTitle"></h3>
-          </div>
-          <p id="dispatchScenarioSummary" class="stage-summary"></p>
-        </div>
-
-        <div class="control-shell control-shell--attached">
-          <div class="control-cluster">
-            <span class="control-title">天气场景</span>
-            <div class="segmented-group" data-scenario-controls></div>
-          </div>
-          <div class="control-cluster">
-            <span class="control-title">预测窗口</span>
-            <div class="segmented-group segmented-group--tight" data-horizon-controls></div>
-          </div>
-        </div>
-
-        <div class="stage-grid stage-grid--dispatch">
-          <article class="chart-panel">
-            <div class="panel-head">
-              <div>
-                <span class="eyebrow eyebrow--soft">调度驾驶舱</span>
-                <h4 id="dispatchSubnote"></h4>
-              </div>
-            </div>
-            <div id="dispatchChart"></div>
-          </article>
-
-          <aside class="signal-stack">
-            <article class="signal-card">
-              <span>下一步功率</span>
-              <strong id="dispatchNextPower"></strong>
-              <p id="dispatchDelta"></p>
-            </article>
-            <article class="signal-card">
-              <span>峰值时刻</span>
-              <strong id="dispatchPeakTime"></strong>
-              <p id="dispatchPeakNote"></p>
-            </article>
-            <article class="signal-card">
-              <span>平均置信度</span>
-              <strong id="dispatchConfidence"></strong>
-              <p>可作为调度策略由激进转保守的辅助信号。</p>
-            </article>
-            <article class="signal-card signal-card--accent">
-              <span>风险等级</span>
-              <strong id="dispatchRiskValue"></strong>
-              <p id="dispatchRiskText"></p>
-            </article>
-            <article class="signal-card">
-              <span>储能动作</span>
-              <strong id="dispatchStorageText"></strong>
-              <p id="dispatchActionText"></p>
-            </article>
-          </aside>
-        </div>
-
-        <div class="stage-footer">
-          <div class="panel-head panel-head--tight">
-            <div>
-              <span class="eyebrow eyebrow--soft">频率结构参考</span>
-              <h4>频带占比作为风险判断与动作预留的解释背景</h4>
-            </div>
-          </div>
-          <div id="dispatchBandGrid" class="band-grid"></div>
-        </div>
-      </section>
-
-      <section class="detail-grid reveal">
-        <div id="decisionPrism"></div>
-        <div id="dispatchPlaybook" class="playbook-grid"></div>
-      </section>
-
-      <section class="section-block reveal">
-        <div class="section-heading">
-          <span class="eyebrow">应用剧本</span>
-          <h3>不同业务场景共用同一套预测与风险输出内核</h3>
-          <p>应用剧本覆盖电网调度、光储协同、运维诊断与虚拟电厂等典型业务场景。</p>
-        </div>
-        <div id="scenarioCases" class="scenario-case-grid"></div>
-      </section>
-    </main>
+  <body>
+    <p>调度驾驶舱详情已合并到联动驾驶舱详情页，正在跳转。</p>
   </body>
 </html>
